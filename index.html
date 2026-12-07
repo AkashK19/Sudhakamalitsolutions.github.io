@@ -641,49 +641,51 @@ section{scroll-behavior:smooth;}
   .hp-actions .hp-call { color: #1655a2; font-weight: 700; font-size: .9rem; text-decoration: none; }
   .hp-actions .hp-call i { margin-right: 6px; }
 
-  .hp-feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; margin: 22px 0 28px; padding: 0; list-style: none; }
-  .hp-feats li { display: flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 700; color: #2a3446; }
-  .hp-feats li i { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; background: #e8f4fb; color: #1655a2; display: flex; align-items: center; justify-content: center; font-size: .8rem; }
+  /* ---- Cutaway building ---- */
+  .hp-stage { position: relative; max-width: 620px; height: 520px; margin: 0 auto; }
+  .hp-bld { position: absolute; left: 0; top: 0; width: 330px; }
+  .hp-roof { position: relative; height: 74px; margin: 0 -12px -2px; background: linear-gradient(180deg, #00bcd4, #1655a2); clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); display: flex; align-items: center; justify-content: center; }
+  .hp-sign { font-size: .95rem; font-weight: 800; letter-spacing: 3px; color: #fff; text-transform: uppercase; text-shadow: 0 2px 8px rgba(15,22,40,.35); transition: opacity .35s, transform .35s; }
+  .hp-sign.swap { opacity: 0; transform: translateY(-8px); }
+  .hp-body { background: #0f1628; border-radius: 0 0 8px 8px; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; box-shadow: 0 30px 50px rgba(15,22,40,.28); }
+  .hp-room { position: relative; height: 96px; border: 0; border-radius: 8px; background: linear-gradient(180deg, #1b2644, #16203a); color: #9fb1d3; font: inherit; font-size: .74rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; transition: all .35s; }
+  .hp-room::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 9px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 10px, transparent 10px 14px); }
+  .hp-room i { font-size: 1.35rem; transition: all .35s; }
+  .hp-room:hover { color: #fff; background: linear-gradient(180deg, #223056, #1b2644); }
+  .hp-room.on { color: #fff; background: linear-gradient(160deg, #00bcd4, #1655a2); box-shadow: 0 0 0 2px #00e4ce, 0 0 28px rgba(0,228,206,.45); transform: scale(1.03); z-index: 2; }
+  .hp-room.on i { transform: translateY(-2px) scale(1.15); }
+  .hp-room:focus-visible { outline: 2px solid #00e4ce; outline-offset: 2px; }
+  .hp-door { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; margin-top: 2px; border-radius: 26px 26px 6px 6px; background: #fff; color: #1655a2; font-size: .78rem; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; text-decoration: none; transition: all .3s; }
+  .hp-door:hover { background: #00bcd4; color: #fff; }
+  .hp-door i { transition: transform .3s; } .hp-door:hover i { transform: translateX(4px); }
+  .hp-ground { position: absolute; left: -30px; top: 468px; width: 390px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #b9cdea 15%, #b9cdea 85%, transparent); }
+  .hp-tag { position: absolute; left: 0; top: 482px; width: 330px; text-align: center; font-size: .74rem; font-weight: 700; color: #1655a2; letter-spacing: .5px; }
+  .hp-tag b { color: #00a5ba; }
 
-  /* ---- Phone showcase ---- */
-  .ph-stage { position: relative; display: flex; align-items: center; justify-content: center; gap: 26px; max-width: 640px; margin: 0 auto; padding: 10px 0; }
-  .ph-stage::before { content: ''; position: absolute; left: 4%; top: 6%; width: 52%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(0,188,212,.22), transparent 68%); pointer-events: none; }
-  .ph-phone { position: relative; flex: 0 0 auto; width: 262px; padding: 10px; border-radius: 40px; background: linear-gradient(160deg, #26324f, #0f1628); box-shadow: 0 34px 56px rgba(15,22,40,.32), inset 0 0 0 2px #3a4768; animation: phFloat 6s ease-in-out infinite; }
-  .ph-phone::before { content: ''; position: absolute; top: 18px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: #0f1628; z-index: 3; }
-  .ph-screen { position: relative; border-radius: 31px; background: linear-gradient(180deg, #f4f9ff, #fff); padding: 48px 14px 12px; min-height: 480px; overflow: hidden; }
-  .ph-bar { display: flex; align-items: center; gap: 8px; font-size: .68rem; font-weight: 800; color: #212331; }
-  .ph-bar img { width: 22px; height: 22px; border-radius: 6px; }
-  .ph-bar .bell { margin-left: auto; position: relative; color: #1655a2; }
-  .ph-bar .bell::after { content: ''; position: absolute; top: -2px; right: -3px; width: 6px; height: 6px; border-radius: 50%; background: #e0457b; }
-  .ph-title { margin: 14px 0 10px; font-size: .86rem; font-weight: 800; color: #212331; }
-  .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .ph-tile { position: relative; border: 0; border-radius: 15px; height: 86px; font: inherit; font-size: .66rem; font-weight: 800; color: #212331; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer; transition: transform .35s, box-shadow .35s; }
-  .ph-tile i { font-size: 1.35rem; color: #1655a2; transition: transform .35s; }
-  .ph-tile.t0 { background: #dcecfa; } .ph-tile.t1 { background: #ebe8fa; } .ph-tile.t1 i { color: #423f9c; }
-  .ph-tile.t2 { background: #d6f3f7; } .ph-tile.t2 i { color: #00a5ba; } .ph-tile.t3 { background: #e0eafa; }
-  .ph-tile.t4 { background: #e8f1f9; } .ph-tile.t5 { background: #f6e2ec; } .ph-tile.t5 i { color: #862359; }
-  .ph-tile:hover, .ph-tile.on { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 2px #00bcd4, 0 12px 22px rgba(22,85,162,.22); z-index: 2; }
-  .ph-tile.on i { transform: scale(1.15); }
-  .ph-tile:focus-visible { outline: 2px solid #00bcd4; outline-offset: 2px; }
-  .ph-nav { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid #e3ebf7; font-size: .55rem; font-weight: 700; color: #8a97ad; text-align: center; }
-  .ph-nav span i { display: block; font-size: .9rem; margin-bottom: 3px; } .ph-nav .a { color: #1655a2; }
-
-  .ph-side { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
-  .ph-card { position: relative; background: #fff; border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 22px 42px rgba(22,85,162,.16); overflow: hidden; }
-  .ph-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #00bcd4, #1655a2, #423f9c); }
-  .ph-card::after { content: ''; position: absolute; left: -8px; top: 52px; width: 16px; height: 16px; background: #fff; transform: rotate(45deg); border-radius: 3px; }
-  .ph-pane { display: none; } .ph-pane.on { display: block; animation: phIn .5s ease; }
-  .ph-ph { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
-  .ph-ph .ic { width: 40px; height: 40px; border-radius: 11px; background: #e8f4fb; color: #1655a2; display: flex; align-items: center; justify-content: center; }
-  .ph-ph h4 { margin: 0; font-size: .98rem; font-weight: 800; color: #212331; }
-  .ph-pane p { margin: 0; font-size: .8rem; color: #5b6678; line-height: 1.55; }
-  .ph-login { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ph-login span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 30px; background: #fff; border: 1px solid #dbe6f6; font-size: .68rem; font-weight: 800; color: #1655a2; letter-spacing: .3px; }
-  .ph-login span i { color: #00bcd4; }
-  .ph-slogan { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
-  .ph-slogan b { display: inline-block; padding: 8px 20px 8px 16px; font-size: .92rem; font-weight: 800; color: #fff; transform: skewX(-10deg); border-radius: 4px; box-shadow: 0 10px 20px rgba(22,85,162,.2); }
-  .ph-slogan b span { display: inline-block; transform: skewX(10deg); }
-  .ph-slogan b:nth-child(1) { background: #1655a2; } .ph-slogan b:nth-child(2) { background: linear-gradient(90deg, #00bcd4, #1655a2); margin-left: 14px; } .ph-slogan b:nth-child(3) { background: linear-gradient(90deg, #423f9c, #862359); margin-left: 28px; }
+  /* ---- Feature panel that follows the selected room ---- */
+  .hp-panel { position: absolute; left: 362px; top: calc(var(--py, 0) * 1px); width: 250px; transition: top .55s cubic-bezier(.5,0,.2,1); }
+  .hp-panel::before { content: ''; position: absolute; left: -9px; top: calc(var(--ny, 40) * 1px); width: 18px; height: 18px; background: #fff; transform: rotate(45deg); border-radius: 3px; box-shadow: -4px 4px 10px rgba(15,22,40,.06); }
+  .hp-card { position: relative; background: #fff; border-radius: 16px; padding: 20px 20px 18px; box-shadow: 0 24px 46px rgba(22,85,162,.18); overflow: hidden; }
+  .hp-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #00bcd4, #1655a2, #423f9c); }
+  .hp-pane { display: none; } .hp-pane.on { display: block; animation: hpIn .5s ease; }
+  .hp-ph { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .hp-ph .ic { width: 42px; height: 42px; border-radius: 12px; background: #e8f4fb; color: #1655a2; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .hp-ph h4 { margin: 0; font-size: 1rem; font-weight: 800; color: #212331; line-height: 1.2; }
+  .hp-pane p { margin: 0 0 14px; font-size: .8rem; color: #5b6678; line-height: 1.55; }
+  .hp-mini { display: grid; gap: 7px; }
+  .hp-mini.beds { grid-template-columns: repeat(6, 1fr); }
+  .hp-mini.beds span { height: 24px; border-radius: 5px; background: #e1ecfa; } .hp-mini.beds span.f { background: #1655a2; } .hp-mini.beds span.e { background: #00bcd4; }
+  .hp-row { display: flex; align-items: center; gap: 9px; font-size: .7rem; font-weight: 700; color: #3a4558; background: #f3f7fd; border-radius: 8px; padding: 7px 9px; }
+  .hp-row .av { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #1655a2, #00bcd4); flex-shrink: 0; }
+  .hp-row .av.b { background: linear-gradient(135deg, #423f9c, #862359); }
+  .hp-row .ln { flex: 1; height: 6px; border-radius: 3px; background: #d7e3f4; }
+  .hp-row .st { font-size: .6rem; padding: 2px 8px; border-radius: 20px; background: #d9f4f8; color: #008ea3; } .hp-row .st.w { background: #ece9fb; color: #423f9c; } .hp-row .st.p { background: #f6e2ec; color: #862359; }
+  .hp-mini.rent { grid-template-columns: repeat(6, 1fr); gap: 5px; text-align: center; font-size: .56rem; font-weight: 700; color: #7d8aa0; }
+  .hp-mini.rent span b { display: block; margin: 0 auto 4px; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; background: #d9f4f8; color: #008ea3; font-size: .7rem; } .hp-mini.rent span b.n { background: #ece9fb; color: #423f9c; }
+  .hp-mini.bars { grid-template-columns: repeat(7, 1fr); align-items: end; height: 64px; gap: 6px; }
+  .hp-mini.bars span { border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #00bcd4, #1655a2); transform-origin: bottom; animation: hpBar 2.6s ease-in-out infinite; }
+  .hp-login { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: .64rem; font-weight: 800; letter-spacing: .5px; color: #1655a2; text-transform: uppercase; }
+  .hp-login i { color: #00bcd4; }
 
   /* ---- End-to-end journey ---- */
   .hp-journey { position: relative; margin-top: 46px; padding: 30px 8px 0; }
@@ -697,17 +699,20 @@ section{scroll-behavior:smooth;}
   .hp-steps li:nth-child(2) .dot { animation-delay: 2s; } .hp-steps li:nth-child(3) .dot { animation-delay: 4s; } .hp-steps li:nth-child(4) .dot { animation-delay: 6s; } .hp-steps li:nth-child(5) .dot { animation-delay: 8s; } .hp-steps li:nth-child(6) .dot { animation-delay: 10s; }
   .hp-steps li:hover .dot { background: #1655a2; color: #fff; border-color: #1655a2; transform: translateY(-3px); }
 
-  @keyframes phIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @keyframes phFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes hpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes hpBar { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.7); } }
   @keyframes hpRoad { 0% { transform: scaleX(0); } 85%,100% { transform: scaleX(1); } }
   @keyframes hpDot { 0%,3% { border-color: #d9e5f6; background: #fff; } 8%,100% { border-color: #00bcd4; background: #e8fbfd; } }
   @media (max-width: 767px) {
+    .hp-stage { height: auto; max-width: 340px; }
+    .hp-bld, .hp-panel { position: relative; left: auto; top: auto !important; width: 100%; }
+    .hp-ground, .hp-tag { position: static; width: auto; margin: 14px 0 0; }
+    .hp-ground { display: none; }
+    .hp-panel { margin-top: 22px; } .hp-panel::before { left: 50%; top: -9px; margin-left: -9px; }
     .hp-steps { grid-template-columns: repeat(2, 1fr); row-gap: 22px; } .hp-steps::before, .hp-steps::after { display: none; }
-    .ph-stage { flex-direction: column; gap: 30px; margin-top: 34px; } .ph-side { width: 100%; max-width: 340px; }
-    .ph-card::after { left: 50%; top: -8px; margin-left: -8px; } .hp-feats { grid-template-columns: 1fr; }
   }
-  @media (min-width: 768px) and (max-width: 991px) { .ph-stage { margin-top: 40px; } }
-  @media (prefers-reduced-motion: reduce) { .ph-phone, .ph-pane.on, .hp-steps::after, .hp-steps .dot { animation: none; } .hp-steps::after { transform: none; } .ph-tile, .ph-tile i { transition: none; } }
+  @media (min-width: 768px) and (max-width: 991px) { .hp-stage { margin-top: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .hp-pane.on, .hp-mini.bars span, .hp-steps::after, .hp-steps .dot { animation: none; } .hp-steps::after { transform: none; } .hp-panel, .hp-room, .hp-sign { transition: none; } }
 </style>
 <section class="padding" id="product-spotlight">
 <div class="container">
@@ -718,26 +723,37 @@ section{scroll-behavior:smooth;}
 <h2 class="darkcolor bottom20">Run Your Hostel or PG from One App</h2>
 </div>
 <p>Alongside client projects, we build products of our own. Our Hostel / PG Management App brings rooms, tenants, rent and complaints into a single dashboard, and it can launch under your own brand.</p>
-<ul class="hp-feats"><li><i class="fas fa-bed"></i>Room &amp; Bed Management</li><li><i class="fas fa-users"></i>Tenant Management</li><li><i class="fas fa-calendar-check"></i>Monthly Rent Tracking</li><li><i class="fas fa-credit-card"></i>Payment History</li><li><i class="fas fa-file-lines"></i>Document Management</li><li><i class="fas fa-headset"></i>Complaint Management</li><li><i class="fas fa-user-lock"></i>Owner &amp; Tenant Login</li><li><i class="fas fa-chart-pie"></i>Smart Dashboard &amp; Reports</li></ul>
+<div class="hp-hint">Tap a room to peek inside the app</div>
 <div class="hp-actions">
 <a class="button btnprimary pagescroll" href="#contactus">Get a Free Demo</a>
 <a class="hp-call" href="tel:+917709603645"><i class="fa fa-phone"></i>+91 7709603645</a>
 </div>
 </div>
 <div class="col-lg-7 col-md-12">
-<div class="ph-stage wow fadeInUp" data-wow-delay="350ms" id="phStage">
-<div class="ph-phone"><div class="ph-screen">
-<div class="ph-bar"><img src="images/sudhakamal-logo-icon.png" alt=""><span>Your Hostel / PG</span><i class="fas fa-bell bell"></i></div>
-<div class="ph-title">Dashboard</div>
-<div class="ph-grid"><button type="button" class="ph-tile t0 on" data-i="0"><i class="fas fa-bed"></i>Rooms &amp; Beds</button><button type="button" class="ph-tile t1" data-i="1"><i class="fas fa-users"></i>Tenants</button><button type="button" class="ph-tile t2" data-i="2"><i class="fas fa-calendar-check"></i>Rent Tracking</button><button type="button" class="ph-tile t3" data-i="3"><i class="fas fa-credit-card"></i>Payments History</button><button type="button" class="ph-tile t4" data-i="4"><i class="fas fa-file-lines"></i>Documents</button><button type="button" class="ph-tile t5" data-i="5"><i class="fas fa-headset"></i>Complaints</button></div>
-<div class="ph-nav"><span class="a"><i class="fas fa-house"></i>Home</span><span><i class="fas fa-bed"></i>Rooms</span><span><i class="fas fa-users"></i>Tenants</span><span><i class="fas fa-chart-column"></i>Reports</span></div>
+<div class="hp-stage wow fadeInUp" data-wow-delay="350ms" id="hpStage">
+<div class="hp-bld">
+<div class="hp-roof"><span class="hp-sign" id="hpSign">Your Hostel</span></div>
+<div class="hp-body">
+<button type="button" class="hp-room on" data-i="0"><i class="fas fa-bed"></i>Rooms &amp; Beds</button>
+<button type="button" class="hp-room" data-i="1"><i class="fas fa-users"></i>Tenants</button>
+<button type="button" class="hp-room" data-i="2"><i class="fas fa-calendar-check"></i>Rent Tracking</button>
+<button type="button" class="hp-room" data-i="3"><i class="fas fa-file-lines"></i>Documents</button>
+<button type="button" class="hp-room" data-i="4"><i class="fas fa-headset"></i>Complaints</button>
+<button type="button" class="hp-room" data-i="5"><i class="fas fa-chart-pie"></i>Reports</button>
+<a class="hp-door pagescroll" href="#contactus">Step in · Free Demo <i class="fas fa-arrow-right"></i></a>
+</div>
+</div>
+<div class="hp-ground"></div>
+<div class="hp-tag">Your Business. <b>Your Brand.</b> Your Own App.</div>
+<div class="hp-panel" id="hpPanel"><div class="hp-card">
+<div class="hp-pane on"><div class="hp-ph"><span class="ic"><i class="fas fa-bed"></i></span><h4>Rooms &amp; Beds</h4></div><p>Every room and bed, occupied or vacant, in one clear view.</p><div class="hp-mini beds"><span class="f"></span><span class="f"></span><span class="e"></span><span class="f"></span><span></span><span class="f"></span><span class="e"></span><span class="f"></span><span class="f"></span><span></span><span class="f"></span><span class="e"></span></div></div>
+<div class="hp-pane"><div class="hp-ph"><span class="ic"><i class="fas fa-users"></i></span><h4>Tenants</h4></div><p>Tenant details and stays, organised in one place.</p><div class="hp-mini"><div class="hp-row"><span class="av"></span><span class="ln"></span><span class="st">Active</span></div><div class="hp-row"><span class="av b"></span><span class="ln"></span><span class="st">Active</span></div><div class="hp-row"><span class="av"></span><span class="ln"></span><span class="st w">New</span></div></div></div>
+<div class="hp-pane"><div class="hp-ph"><span class="ic"><i class="fas fa-calendar-check"></i></span><h4>Rent Tracking</h4></div><p>Monthly rent tracking, with payment history on record.</p><div class="hp-mini rent"><span><b>&#10003;</b>Jan</span><span><b>&#10003;</b>Feb</span><span><b>&#10003;</b>Mar</span><span><b>&#10003;</b>Apr</span><span><b>&#10003;</b>May</span><span><b class="n">&bull;</b>Jun</span></div></div>
+<div class="hp-pane"><div class="hp-ph"><span class="ic"><i class="fas fa-file-lines"></i></span><h4>Documents</h4></div><p>Tenant documents stored digitally and always at hand.</p><div class="hp-mini"><div class="hp-row"><i class="fas fa-file-lines" style="color:#1655a2"></i><span class="ln"></span></div><div class="hp-row"><i class="fas fa-file-lines" style="color:#423f9c"></i><span class="ln"></span></div><div class="hp-row"><i class="fas fa-file-lines" style="color:#00a5ba"></i><span class="ln"></span></div></div></div>
+<div class="hp-pane"><div class="hp-ph"><span class="ic"><i class="fas fa-headset"></i></span><h4>Complaints</h4></div><p>Raise and resolve complaints without the back-and-forth.</p><div class="hp-mini"><div class="hp-row"><span class="ln"></span><span class="st p">Open</span></div><div class="hp-row"><span class="ln"></span><span class="st w">In progress</span></div><div class="hp-row"><span class="ln"></span><span class="st">Resolved</span></div></div></div>
+<div class="hp-pane"><div class="hp-ph"><span class="ic"><i class="fas fa-chart-pie"></i></span><h4>Reports</h4></div><p>A smart dashboard and reports, so owners see the whole picture.</p><div class="hp-mini bars"><span style="height:40%"></span><span style="height:62%;animation-delay:.3s"></span><span style="height:50%;animation-delay:.6s"></span><span style="height:80%;animation-delay:.9s"></span><span style="height:66%;animation-delay:1.2s"></span><span style="height:92%;animation-delay:1.5s"></span><span style="height:100%;animation-delay:1.8s"></span></div></div>
+<div class="hp-login"><i class="fas fa-user-lock"></i>Owner &amp; Tenant Login</div>
 </div></div>
-<div class="ph-side">
-<div class="ph-card"><div class="ph-pane on"><div class="ph-ph"><span class="ic"><i class="fas fa-bed"></i></span><h4>Rooms &amp; Beds</h4></div><p>Every room and bed, occupied or vacant, in one clear view.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-users"></i></span><h4>Tenants</h4></div><p>Tenant details and stays, organised in one place.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-calendar-check"></i></span><h4>Rent Tracking</h4></div><p>Monthly rent tracking, with payment history on record.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-credit-card"></i></span><h4>Payments History</h4></div><p>Every payment recorded, so past dues are easy to find.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-file-lines"></i></span><h4>Documents</h4></div><p>Tenant documents stored digitally and always at hand.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-headset"></i></span><h4>Complaints</h4></div><p>Raise and resolve complaints without the back-and-forth.</p></div></div>
-<div class="ph-login"><span><i class="fas fa-user-lock"></i>Owner &amp; Tenant Login</span><span><i class="fas fa-chart-pie"></i>Smart Dashboard &amp; Reports</span></div>
-<div class="ph-slogan"><b><span>Your Business.</span></b><b><span>Your Brand.</span></b><b><span>Your Own App!</span></b></div>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -756,14 +772,24 @@ section{scroll-behavior:smooth;}
 </section>
 <script>
 (function () {
-  var stage = document.getElementById('phStage'); if (!stage) return;
-  var tiles = stage.querySelectorAll('.ph-tile'), panes = stage.querySelectorAll('.ph-pane'), cur = 0, timer;
-  function show(i) { cur = i; tiles.forEach(function (t, k) { t.classList.toggle('on', k === i); }); panes.forEach(function (p, k) { p.classList.toggle('on', k === i); }); }
+  var stage = document.getElementById('hpStage'); if (!stage) return;
+  var rooms = stage.querySelectorAll('.hp-room'), panes = stage.querySelectorAll('.hp-pane'),
+      panel = document.getElementById('hpPanel'), sign = document.getElementById('hpSign'),
+      words = ['Your Hostel', 'Your PG', 'Your Brand'], cur = 0, timer, wi = 0;
+  function show(i) {
+    cur = i;
+    rooms.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+    panes.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+    var row = Math.floor(i / 2), top = 74 + 10 + row * 104;
+    panel.style.setProperty('--py', Math.max(0, Math.min(top - 20, 210)));
+    panel.style.setProperty('--ny', Math.max(14, top - Math.max(0, Math.min(top - 20, 210)) + 30));
+  }
+  function play() { stop(); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { show((cur + 1) % rooms.length); }, 3800); }
   function stop() { clearInterval(timer); }
-  function play() { stop(); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { show((cur + 1) % tiles.length); }, 3200); }
-  tiles.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); t.addEventListener('mouseenter', function () { show(k); }); t.addEventListener('focus', function () { show(k); }); });
+  rooms.forEach(function (r, k) { r.addEventListener('click', function () { show(k); }); r.addEventListener('mouseenter', function () { show(k); }); r.addEventListener('focus', function () { show(k); }); });
   stage.addEventListener('mouseenter', stop); stage.addEventListener('mouseleave', play);
-  play();
+  setInterval(function () { sign.classList.add('swap'); setTimeout(function () { wi = (wi + 1) % words.length; sign.textContent = words[wi]; sign.classList.remove('swap'); }, 350); }, 2600);
+  show(0); play();
 })();
 </script>
 
