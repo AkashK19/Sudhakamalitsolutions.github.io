@@ -321,6 +321,7 @@ section{scroll-behavior:smooth;}
 <li class="nav-item active"><a class="nav-link pagescroll" href="#home">Home</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#our-feature">About</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#services-sec">Services</a></li>
+<li class="nav-item"><a class="nav-link pagescroll" href="#product-spotlight">Products</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#tech-sec">Technologies</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#why-sec">Why Us</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#our-testimonial">Clients</a></li>
@@ -342,6 +343,7 @@ section{scroll-behavior:smooth;}
 <li class="nav-item active"><a class="nav-link pagescroll" href="#home">Home</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#our-feature">About</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#services-sec">Services</a></li>
+<li class="nav-item"><a class="nav-link pagescroll" href="#product-spotlight">Products</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#tech-sec">Technologies</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#why-sec">Why Us</a></li>
 <li class="nav-item"><a class="nav-link pagescroll" href="#our-testimonial">Clients</a></li>
@@ -626,6 +628,145 @@ section{scroll-behavior:smooth;}
 </div>
 </section>
 <!-- Counters -->
+<!-- Product Spotlight: Hostel / PG Management App -->
+<style>
+  #product-spotlight { background: #f6f9ff; overflow: hidden; }
+  #product-spotlight::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(22,85,162,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(22,85,162,.06) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%); pointer-events: none; }
+  #product-spotlight .container { position: relative; }
+  #product-spotlight .hp-copy .heading-title { text-align: left; }
+  #product-spotlight .hp-copy p { color: #555; line-height: 1.75; }
+  .hp-hint { display: inline-flex; align-items: center; gap: 8px; margin: 20px 0 28px; font-size: .78rem; font-weight: 700; color: #1655a2; letter-spacing: .4px; }
+  .hp-hint::before { content: ''; width: 26px; height: 2px; background: #00bcd4; }
+  .hp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .hp-actions .hp-call { color: #1655a2; font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .hp-actions .hp-call i { margin-right: 6px; }
+
+  .hp-feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; margin: 22px 0 28px; padding: 0; list-style: none; }
+  .hp-feats li { display: flex; align-items: center; gap: 10px; font-size: .8rem; font-weight: 700; color: #2a3446; }
+  .hp-feats li i { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; background: #e8f4fb; color: #1655a2; display: flex; align-items: center; justify-content: center; font-size: .8rem; }
+
+  /* ---- Phone showcase ---- */
+  .ph-stage { position: relative; display: flex; align-items: center; justify-content: center; gap: 26px; max-width: 640px; margin: 0 auto; padding: 10px 0; }
+  .ph-stage::before { content: ''; position: absolute; left: 4%; top: 6%; width: 52%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(0,188,212,.22), transparent 68%); pointer-events: none; }
+  .ph-phone { position: relative; flex: 0 0 auto; width: 262px; padding: 10px; border-radius: 40px; background: linear-gradient(160deg, #26324f, #0f1628); box-shadow: 0 34px 56px rgba(15,22,40,.32), inset 0 0 0 2px #3a4768; animation: phFloat 6s ease-in-out infinite; }
+  .ph-phone::before { content: ''; position: absolute; top: 18px; left: 50%; width: 74px; height: 20px; margin-left: -37px; border-radius: 12px; background: #0f1628; z-index: 3; }
+  .ph-screen { position: relative; border-radius: 31px; background: linear-gradient(180deg, #f4f9ff, #fff); padding: 48px 14px 12px; min-height: 480px; overflow: hidden; }
+  .ph-bar { display: flex; align-items: center; gap: 8px; font-size: .68rem; font-weight: 800; color: #212331; }
+  .ph-bar img { width: 22px; height: 22px; border-radius: 6px; }
+  .ph-bar .bell { margin-left: auto; position: relative; color: #1655a2; }
+  .ph-bar .bell::after { content: ''; position: absolute; top: -2px; right: -3px; width: 6px; height: 6px; border-radius: 50%; background: #e0457b; }
+  .ph-title { margin: 14px 0 10px; font-size: .86rem; font-weight: 800; color: #212331; }
+  .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .ph-tile { position: relative; border: 0; border-radius: 15px; height: 86px; font: inherit; font-size: .66rem; font-weight: 800; color: #212331; line-height: 1.2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; cursor: pointer; transition: transform .35s, box-shadow .35s; }
+  .ph-tile i { font-size: 1.35rem; color: #1655a2; transition: transform .35s; }
+  .ph-tile.t0 { background: #dcecfa; } .ph-tile.t1 { background: #ebe8fa; } .ph-tile.t1 i { color: #423f9c; }
+  .ph-tile.t2 { background: #d6f3f7; } .ph-tile.t2 i { color: #00a5ba; } .ph-tile.t3 { background: #e0eafa; }
+  .ph-tile.t4 { background: #e8f1f9; } .ph-tile.t5 { background: #f6e2ec; } .ph-tile.t5 i { color: #862359; }
+  .ph-tile:hover, .ph-tile.on { transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 2px #00bcd4, 0 12px 22px rgba(22,85,162,.22); z-index: 2; }
+  .ph-tile.on i { transform: scale(1.15); }
+  .ph-tile:focus-visible { outline: 2px solid #00bcd4; outline-offset: 2px; }
+  .ph-nav { position: absolute; left: 14px; right: 14px; bottom: 12px; display: flex; justify-content: space-around; padding-top: 10px; border-top: 1px solid #e3ebf7; font-size: .55rem; font-weight: 700; color: #8a97ad; text-align: center; }
+  .ph-nav span i { display: block; font-size: .9rem; margin-bottom: 3px; } .ph-nav .a { color: #1655a2; }
+
+  .ph-side { position: relative; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .ph-card { position: relative; background: #fff; border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 22px 42px rgba(22,85,162,.16); overflow: hidden; }
+  .ph-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #00bcd4, #1655a2, #423f9c); }
+  .ph-card::after { content: ''; position: absolute; left: -8px; top: 52px; width: 16px; height: 16px; background: #fff; transform: rotate(45deg); border-radius: 3px; }
+  .ph-pane { display: none; } .ph-pane.on { display: block; animation: phIn .5s ease; }
+  .ph-ph { display: flex; align-items: center; gap: 11px; margin-bottom: 8px; }
+  .ph-ph .ic { width: 40px; height: 40px; border-radius: 11px; background: #e8f4fb; color: #1655a2; display: flex; align-items: center; justify-content: center; }
+  .ph-ph h4 { margin: 0; font-size: .98rem; font-weight: 800; color: #212331; }
+  .ph-pane p { margin: 0; font-size: .8rem; color: #5b6678; line-height: 1.55; }
+  .ph-login { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ph-login span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 30px; background: #fff; border: 1px solid #dbe6f6; font-size: .68rem; font-weight: 800; color: #1655a2; letter-spacing: .3px; }
+  .ph-login span i { color: #00bcd4; }
+  .ph-slogan { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+  .ph-slogan b { display: inline-block; padding: 8px 20px 8px 16px; font-size: .92rem; font-weight: 800; color: #fff; transform: skewX(-10deg); border-radius: 4px; box-shadow: 0 10px 20px rgba(22,85,162,.2); }
+  .ph-slogan b span { display: inline-block; transform: skewX(10deg); }
+  .ph-slogan b:nth-child(1) { background: #1655a2; } .ph-slogan b:nth-child(2) { background: linear-gradient(90deg, #00bcd4, #1655a2); margin-left: 14px; } .ph-slogan b:nth-child(3) { background: linear-gradient(90deg, #423f9c, #862359); margin-left: 28px; }
+
+  /* ---- End-to-end journey ---- */
+  .hp-journey { position: relative; margin-top: 46px; padding: 30px 8px 0; }
+  .hp-journey-title { display: inline-block; margin-bottom: 22px; font-size: .78rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #1655a2; }
+  .hp-journey-title::before { content: ''; display: inline-block; width: 26px; height: 2px; background: #00bcd4; vertical-align: middle; margin-right: 10px; }
+  .hp-steps { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; }
+  .hp-steps::before { content: ''; position: absolute; top: 19px; left: 8.3%; right: 8.3%; height: 4px; border-radius: 4px; background: #d9e5f6; }
+  .hp-steps::after { content: ''; position: absolute; top: 19px; left: 8.3%; height: 4px; width: 83.4%; border-radius: 4px; background: linear-gradient(90deg, #00bcd4, #1655a2); transform-origin: left; animation: hpRoad 14s ease-in-out infinite; }
+  .hp-steps li { position: relative; z-index: 1; text-align: center; padding: 0 8px; font-size: .78rem; font-weight: 700; color: #212331; line-height: 1.35; }
+  .hp-steps .dot { width: 42px; height: 42px; margin: 0 auto 12px; border-radius: 50%; background: #fff; border: 3px solid #d9e5f6; color: #1655a2; display: flex; align-items: center; justify-content: center; transition: all .3s; animation: hpDot 14s infinite; }
+  .hp-steps li:nth-child(2) .dot { animation-delay: 2s; } .hp-steps li:nth-child(3) .dot { animation-delay: 4s; } .hp-steps li:nth-child(4) .dot { animation-delay: 6s; } .hp-steps li:nth-child(5) .dot { animation-delay: 8s; } .hp-steps li:nth-child(6) .dot { animation-delay: 10s; }
+  .hp-steps li:hover .dot { background: #1655a2; color: #fff; border-color: #1655a2; transform: translateY(-3px); }
+
+  @keyframes phIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes phFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes hpRoad { 0% { transform: scaleX(0); } 85%,100% { transform: scaleX(1); } }
+  @keyframes hpDot { 0%,3% { border-color: #d9e5f6; background: #fff; } 8%,100% { border-color: #00bcd4; background: #e8fbfd; } }
+  @media (max-width: 767px) {
+    .hp-steps { grid-template-columns: repeat(2, 1fr); row-gap: 22px; } .hp-steps::before, .hp-steps::after { display: none; }
+    .ph-stage { flex-direction: column; gap: 30px; margin-top: 34px; } .ph-side { width: 100%; max-width: 340px; }
+    .ph-card::after { left: 50%; top: -8px; margin-left: -8px; } .hp-feats { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 768px) and (max-width: 991px) { .ph-stage { margin-top: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .ph-phone, .ph-pane.on, .hp-steps::after, .hp-steps .dot { animation: none; } .hp-steps::after { transform: none; } .ph-tile, .ph-tile i { transition: none; } }
+</style>
+<section class="padding" id="product-spotlight">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-5 col-md-12 hp-copy">
+<div class="heading-title wow fadeInUp" data-wow-delay="300ms">
+<span>From Our Product Lab</span>
+<h2 class="darkcolor bottom20">Run Your Hostel or PG from One App</h2>
+</div>
+<p>Alongside client projects, we build products of our own. Our Hostel / PG Management App brings rooms, tenants, rent and complaints into a single dashboard, and it can launch under your own brand.</p>
+<ul class="hp-feats"><li><i class="fas fa-bed"></i>Room &amp; Bed Management</li><li><i class="fas fa-users"></i>Tenant Management</li><li><i class="fas fa-calendar-check"></i>Monthly Rent Tracking</li><li><i class="fas fa-credit-card"></i>Payment History</li><li><i class="fas fa-file-lines"></i>Document Management</li><li><i class="fas fa-headset"></i>Complaint Management</li><li><i class="fas fa-user-lock"></i>Owner &amp; Tenant Login</li><li><i class="fas fa-chart-pie"></i>Smart Dashboard &amp; Reports</li></ul>
+<div class="hp-actions">
+<a class="button btnprimary pagescroll" href="#contactus">Get a Free Demo</a>
+<a class="hp-call" href="tel:+917709603645"><i class="fa fa-phone"></i>+91 7709603645</a>
+</div>
+</div>
+<div class="col-lg-7 col-md-12">
+<div class="ph-stage wow fadeInUp" data-wow-delay="350ms" id="phStage">
+<div class="ph-phone"><div class="ph-screen">
+<div class="ph-bar"><img src="images/sudhakamal-logo-icon.png" alt=""><span>Your Hostel / PG</span><i class="fas fa-bell bell"></i></div>
+<div class="ph-title">Dashboard</div>
+<div class="ph-grid"><button type="button" class="ph-tile t0 on" data-i="0"><i class="fas fa-bed"></i>Rooms &amp; Beds</button><button type="button" class="ph-tile t1" data-i="1"><i class="fas fa-users"></i>Tenants</button><button type="button" class="ph-tile t2" data-i="2"><i class="fas fa-calendar-check"></i>Rent Tracking</button><button type="button" class="ph-tile t3" data-i="3"><i class="fas fa-credit-card"></i>Payments History</button><button type="button" class="ph-tile t4" data-i="4"><i class="fas fa-file-lines"></i>Documents</button><button type="button" class="ph-tile t5" data-i="5"><i class="fas fa-headset"></i>Complaints</button></div>
+<div class="ph-nav"><span class="a"><i class="fas fa-house"></i>Home</span><span><i class="fas fa-bed"></i>Rooms</span><span><i class="fas fa-users"></i>Tenants</span><span><i class="fas fa-chart-column"></i>Reports</span></div>
+</div></div>
+<div class="ph-side">
+<div class="ph-card"><div class="ph-pane on"><div class="ph-ph"><span class="ic"><i class="fas fa-bed"></i></span><h4>Rooms &amp; Beds</h4></div><p>Every room and bed, occupied or vacant, in one clear view.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-users"></i></span><h4>Tenants</h4></div><p>Tenant details and stays, organised in one place.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-calendar-check"></i></span><h4>Rent Tracking</h4></div><p>Monthly rent tracking, with payment history on record.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-credit-card"></i></span><h4>Payments History</h4></div><p>Every payment recorded, so past dues are easy to find.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-file-lines"></i></span><h4>Documents</h4></div><p>Tenant documents stored digitally and always at hand.</p></div><div class="ph-pane"><div class="ph-ph"><span class="ic"><i class="fas fa-headset"></i></span><h4>Complaints</h4></div><p>Raise and resolve complaints without the back-and-forth.</p></div></div>
+<div class="ph-login"><span><i class="fas fa-user-lock"></i>Owner &amp; Tenant Login</span><span><i class="fas fa-chart-pie"></i>Smart Dashboard &amp; Reports</span></div>
+<div class="ph-slogan"><b><span>Your Business.</span></b><b><span>Your Brand.</span></b><b><span>Your Own App!</span></b></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="hp-journey wow fadeInUp" data-wow-delay="300ms">
+<span class="hp-journey-title">Our End-to-End Support</span>
+<ol class="hp-steps">
+<li><span class="dot"><i class="fas fa-users"></i></span>Requirement Consultation</li>
+<li><span class="dot"><i class="fas fa-code"></i></span>Custom Development</li>
+<li><span class="dot"><i class="fas fa-circle-check"></i></span>Testing &amp; Quality Assurance</li>
+<li><span class="dot"><i class="fas fa-rocket"></i></span>Deployment &amp; Launch</li>
+<li><span class="dot"><i class="fas fa-headset"></i></span>Training &amp; Onboarding</li>
+<li><span class="dot"><i class="fas fa-gear"></i></span>Ongoing Maintenance &amp; Support</li>
+</ol>
+</div>
+</div>
+</section>
+<script>
+(function () {
+  var stage = document.getElementById('phStage'); if (!stage) return;
+  var tiles = stage.querySelectorAll('.ph-tile'), panes = stage.querySelectorAll('.ph-pane'), cur = 0, timer;
+  function show(i) { cur = i; tiles.forEach(function (t, k) { t.classList.toggle('on', k === i); }); panes.forEach(function (p, k) { p.classList.toggle('on', k === i); }); }
+  function stop() { clearInterval(timer); }
+  function play() { stop(); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; timer = setInterval(function () { show((cur + 1) % tiles.length); }, 3200); }
+  tiles.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); t.addEventListener('mouseenter', function () { show(k); }); t.addEventListener('focus', function () { show(k); }); });
+  stage.addEventListener('mouseenter', stop); stage.addEventListener('mouseleave', play);
+  play();
+})();
+</script>
+
 <section class="padding_top fact-iconic gradient_bg" id="funfacts">
 <div class="container">
 <div class="row">
@@ -914,7 +1055,7 @@ section{scroll-behavior:smooth;}
 <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
 <div>
 <h6>Office Address</h6>
-<p>Siddhivinayak Complex, Office No.06, Wadgaon Shinde Road, Opp. Kasegaon College, Near MMIT College &amp; Pune International Airport, Lohegaon, Pune – 411047</p>
+<p>Office No. C-106, 1st Floor, Streets of Europe, Maan Road, Phase 1, Rajiv Gandhi Infotech Park, Hinjawadi, Pune (Pimpri-Chinchwad), Maharashtra – 411057</p>
 </div>
 </div>
 <div class="ci-item">
@@ -1065,13 +1206,13 @@ section{scroll-behavior:smooth;}
     <div class="col-md-6 col-sm-12 our-address top20 bottom30">
         <p class="contact-table bottom20">
             Sudhakamal IT Solutions,<br>
-            Siddhivinayak Complex, Office No. 06,<br>
-            Wadgaon Shinde Road, Opp. Kasegaon College,<br>
-            Near MMIT College & Pune International Airport,<br>
-            Lohegaon, Pune – 411047
+            Office No. C-106, 1st Floor, Streets of Europe,<br>
+            Maan Road, Phase 1, Rajiv Gandhi Infotech Park,<br>
+            Hinjawadi, Pune (Pimpri-Chinchwad),<br>
+            Maharashtra – 411057
         </p>
 
-        <a href="https://maps.app.goo.gl/JKSTEcMdtZwjowg78"
+        <a href="https://www.google.com/maps/place/Streets+of+Europe/@18.5846322,73.7277886,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bbc5bdb7377d:0x51d1899a13fe365e!8m2!3d18.5846271!4d73.7303635!16s%2Fg%2F11ssb97x5b?entry=ttu&amp;g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
            target="_blank"
            class="button btnsecondary wow fadeInUp"
            data-text="Get Directions">
@@ -1084,7 +1225,7 @@ section{scroll-behavior:smooth;}
         <div style="position:relative;height:320px;width:100%;border-radius:8px;overflow:hidden;">
 
             <iframe
-                src="https://maps.google.com/maps?q=18.6098,73.9388&z=14&output=embed"
+                src="https://maps.google.com/maps?q=18.5846271,73.7303635&z=16&output=embed"
                 allowfullscreen
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
@@ -1092,7 +1233,7 @@ section{scroll-behavior:smooth;}
                 style="height:100%;width:100%;border:0;">
             </iframe>
 
-            <a href="https://maps.app.goo.gl/W5Ne3fn2pNtUEsPRA"
+            <a href="https://www.google.com/maps/place/Streets+of+Europe/@18.5846322,73.7277886,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2bbc5bdb7377d:0x51d1899a13fe365e!8m2!3d18.5846271!4d73.7303635!16s%2Fg%2F11ssb97x5b?entry=ttu&amp;g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
                target="_blank"
                style="position:absolute;top:10px;left:10px;background:#fff;color:#1a73e8;font-size:0.75rem;font-weight:700;padding:7px 12px;border-radius:4px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;gap:5px;z-index:10;">
 
@@ -1156,7 +1297,7 @@ section{scroll-behavior:smooth;}
 <h6 class="whitecolor bottom20" style="font-weight:700;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.5px;">Contact</h6>
 <p class="whitecolor" style="opacity:0.65;font-size:0.85rem;margin-bottom:10px;"><i class="fas fa-envelope" style="margin-right:8px;width:16px;"></i><a class="whitecolor" href="mailto:info@sudhakamalitsolutions.com">info@sudhakamalitsolutions.com</a></p>
 <p class="whitecolor" style="opacity:0.65;font-size:0.85rem;margin-bottom:10px;"><i class="fa fa-phone" style="margin-right:8px;width:16px;"></i><a class="whitecolor" href="tel:+917709603645">+91 7709603645</a></p>
-<p class="whitecolor" style="opacity:0.65;font-size:0.85rem;margin-bottom:22px;"><i class="fas fa-location-dot" style="margin-right:8px;width:16px;"></i>Lohegaon, Pune – 411047, Maharashtra</p>
+<p class="whitecolor" style="opacity:0.65;font-size:0.85rem;margin-bottom:22px;"><i class="fas fa-location-dot" style="margin-right:8px;width:16px;"></i>Hinjawadi, Pune – 411057, Maharashtra</p>
 
 </div>
 </div>
